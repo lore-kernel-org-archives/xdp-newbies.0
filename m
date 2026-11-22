@@ -1,47 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1794866276;
-	b=FbLuF6HfhUPtaFNz39OdwbUTyqPT/7+GBGt1NJcffMAByWoQfQS6xiLduQXFS2HjD9W2
-	 pL0EvIlt7x+b8gVzv5+mkUk1XK60SUwHRD967ooEZDruclW/RvoucF4G13Ibrcuq8b+U9
-	 TKe+U00Pb9V35geXZ4BOKsGd1O4KvOnQ9o9tYYaGP/oPLRwkW22JRPQJl0rkmzko6w/IB
-	 goAIGNuAWmQ2pJByZ1Qpz8fw5Cq631Dt3HPY1pllZHPDbAUL82t5O4sKLKv3BOO0i6DTo
-	 q2ti7/V1KT98asCqZ/4cr0MYxeUpiZhNABVSqmOxQLU8r6AZ/SfTrbl7CRBy/292G7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1794866276;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pQi+zTsQ4fW3IG1ScZNoT8FbLMynAb5D/9kFyl0ktVw=;
-	b=TTnCx6K9zU9HHXcMM/H2hCDgEjzvKW6Sguy8XZLTpXlykau0aQxKwU0tLJv4U2jQcy8I
-	 zWQctvDYFJpe4SKgKXWdMmOtU3lDYJ8EUkJsQ0uflM2/Kh11+RGRYOP6oInSBO2N13JDm
-	 rXhnosGzsugprU0F+eFiF4yJkvBCzs3wekXO3YL7tnc+CFR6cHysIuVjrhztkuaqfdwVm
-	 m1r1IfglPCLh5ArrXB/mVKJXHulNbnjK8Z/nGy9iIwATmwQZ5E1SnmlXGgekTZ9d+TkcZ
-	 tO4raHpAYVTHOamQcwlYZxphhoHNcXGltQjFgSP1qeE52/pq3QKIN8mRcqwTdLf8dEA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMiGOGnQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795377538;
+	b=aN3tRQP3OOKTr+/zuOacBG9+YoLlywzJfFY499Uc/wEkBv5Y1kGwzNLUPN4wEGgOgPcZ
+	 yf/Edbdo+s9MlhfjuOZlW7Synxpyt55j7S6SO1WNAYU9MDQ4Cnk+DIveaoleLgWvPJKJm
+	 VSrLDzqDnQ5AEn4yhccAig/rDkuGAnz70h67L7SjJqEni+RUIkbqqGi3kE0e94F6NXLcn
+	 fK0pFMDYlmwl9atCPCLrd4OKH6r/ftVLft565Llpx9t6q83Ebm3g9mLpqWuPZnflZYUqJ
+	 YdPKkHMbdVVXs0mJVaB5RwTm1NIcbPV+eB/a+sCE5YgqaIkkebm17eIOJag/YvvYEaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795377538;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=TR4UWvQiBxJ5q2ZScLSboxRnlCRgcwdseWJo+NJ8ws4=;
+	b=SaMcVpB/nWbNgMEbmbwNl0tNMAnhLwjPHUai60sx0b7pcJcEpSLX//adYR6RyX8jTwFS
+	 KXwZqgzP25RFN+XCLymDUNhfvYCOySjbPr1eQJCmxP1MgmQ/mrFNeAAhQRIOg0qFhkFV7
+	 qKVyGGFk4rpaCr/5/fctXHd+Q6ial92cdmsX9ngSNCZd9UXFtbQq5DpPmXRxKnkAj4nLb
+	 jZT3BmOyrb9T82GHPKVz1x4JEiItXR1dy/L4cVAlNJkPKkkJmnzNjVeOPJ+ik128m33c1
+	 cVtvCq5hi9zjfK6nSkhfPNIE7fGjLafKVJRkh89IDp8lmnWesxh6s2d7XZT3DNnTg7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wp7CY7Wn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F58606A322;
-	Mon, 16 Nov 2026 21:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC97606A31A
+	for <xdp-newbies@vger.kernel.org>; Sun, 22 Nov 2026 19:58:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC97606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMiGOGnQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 199251F000C4;
-	Mon, 16 Nov 2026 21:57:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1794866276;
-	bh=pQi+zTsQ4fW3IG1ScZNoT8FbLMynAb5D/9kFyl0ktVw=;
-	h=Date:Subject:From:To:References:In-Reply-To;
-	b=lMiGOGnQMCCDhAv77Ysp4TPPoedRjYI4PXlqMHQ0AlldXnVH1qBQh1Kxk9FT4Kwl/
-	 q4xIMPyXziu/O4+Fw6jbpWDY6pymrsHHE3WrVFyaVXcmXlkFc2yBGS1lPfmDcVk763
-	 auJvdM9k/pSGmC3e0fXZ72JqX00Ris7icgrtxsxw3vBbZtmpdxzn7MYT04kFWTYQLD
-	 91oSnlCXk3LsYhb2fIP5NERewEfAehH78VL7eSjGffFhdWnK9R/2cZxbOSWWXrO3HP
-	 GvklyTR/frHFqqU0x6PI+aHq3g+rAVSZwPcev74PW4zWR5r/IfKrG6I/Y9w43YHX/r
-	 zDyFkfVavU1lQ==
-Message-ID: <1675ee0c-6494-4b0c-8bb9-5dd8a226d0ed@kernel.org>
-Date: Mon, 16 Nov 2026 21:57:54 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wp7CY7Wn
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5126505cb3so333471966b.0
+        for <xdp-newbies@vger.kernel.org>; Sun, 22 Nov 2026 11:58:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795377536; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CTEUCk5WPpAwUgVU4XRYUZvTYtbnAl6ABnwDD1HWJrLVse2n3KE++NeFBiUcl//o++
+         LhEdYq0byBwF5gjUfEgCRQg9rTQOD3rOZv0m+8ezP79ZK7NZKgDqvYEgwnO25wQRw/3+
+         VxlJ6N85TN+GoVWV71ab+NeLTlKyQtkuDVBsBEwJiqGRrNrFzuR0ySgvSvMEcRJk903/
+         XJHiWu+1JemIkJk4lME2u/YZIlFFjnIqVVvSvuXl4NwQq/wKBCCrIk4LOG3bYBCzuVzS
+         NyiChtnsBF/PniymBIr5ytQSVyhfmdha7+33x6cvH/tyURrs+bch13tDukIeCdohBpTx
+         wmJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:reply-to:mime-version
+         :dkim-signature;
+        bh=TR4UWvQiBxJ5q2ZScLSboxRnlCRgcwdseWJo+NJ8ws4=;
+        fh=TgbYq5UfoE+cqa8MtroVnPnEXUEdTl+LI2AU+LrumBQ=;
+        b=bQqsgUpbR0hsqCYg6dK0MWdnzPyHluTqSBltsi1hekRPgMX84zCuhxStMv3m4bZLoD
+         aB+lh66kkMhJxP8AFsUjhimzWLeBbllbw2t3dR1OC0zSHeJos5RD0XFv98gVfBo7/w2O
+         Ad+GNZS1CGaPwZLDiB12E4oAGLJkegxzzwT2tWMUO6TebobaMqThbpUpImf7y5xP4cQP
+         MlcAGhuqz9bPEvKpcblFFHfBcEjoVCL1wShWBcXxLRi0oM4Wtd3j5g1S+6Z8s7choDk0
+         kWtpeGn1gxooT3SqRZvfV/0607tEaoOxOHAkj41rsMLp0G/00RNjPVM8P25jM1Edkhft
+         Oc+A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795377536; x=1795982336; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:reply-to:mime-version
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TR4UWvQiBxJ5q2ZScLSboxRnlCRgcwdseWJo+NJ8ws4=;
+        b=Wp7CY7WnBNjChYL1+rKtvRWmvwxuvFBKvXhY3ZJ85RqfIc6ErvlcADnNaxHJjfhUxy
+         wiZ5ZTz5uDKSRUixVHAojUjRYtWXE3IFwF5l1eRpqEMJjxEAfw/hW4mWY79kG46wiynZ
+         DoCi4gX58I8Vz37Aiu848yRwEjfis8mQxjXgSyhTLMZkNDuB+ohWcdk4ayQ/FHIeo+Oa
+         oAqOAkRBf3aPucAnKamqIx83A69nmdv9Gcj+Xg+b/nZZD7k86Bb1FIDiURIJtIZr7pD6
+         GzlzX0HABfbJivpsdFzkeVOPdV36Xf2RJaRPJ/l7rLLuL1xGqX2RL6WDL/prmvL8YKRk
+         bA6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795377536; x=1795982336;
+        h=content-type:to:subject:message-id:date:from:reply-to:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TR4UWvQiBxJ5q2ZScLSboxRnlCRgcwdseWJo+NJ8ws4=;
+        b=QRMu9y3Bn5lyoAs40SY32vzK9hMd07l0COpZI6cxkgJyk6UMqKqNCNoNXLU9ogv1dh
+         jPPCiraNboXsoBoeXCJbLnaE6eFw3utKOghgcUfposqjzIZ++AhGd3N/i/ziw4DYeMU4
+         hN1D5WPGunpWDGPGYrC8YEoRtpjrPNGYd9spHXajsqWtWuhOc6MjPUPaRwTdVFW5KNnB
+         hRoME+l3eaG8jHTvkNTzu8hsWBFUhyPCZYoQjCbrrorFflix9CXZkFxyyLYD2T9H42+c
+         Tq+AKrM6uF29l6ZlW458CstQT8NjS8h3QU60bvP8jXMnCs9gKP8m2czhbRLjytBjMOPs
+         I0WA==
+X-Gm-Message-State: APuU4Z+cw+3e52wayxSSosG9EcUCFIbjH4V9RwiWNW4L/3DY0uqTvOk+
+	6shsSdSHm6n4UkfZwE9+95PtlEtB+RoUoHrxM5p5PjO9cNy5CsNRn7et80LrOeiod3674HJMSad
+	JF8xbZqNY1IXaUBo35zLBHgPJuc8ASkI2qBQ7obM=
+X-Gm-Gg: AZFdTZfjWmA51AfwztK4NMtGR1tdzs3Fitn29ZDeuPGuCkAiIdovNrRcKNSjxBPXdH9
+	+qBL0LDC9Sv540EoY2QQUBeydtFqKK7pQjcbW2klOlUO4u1t81gLoW45hSKKvfWr+MJ0sfuMQhj
+	TmEOqAkTlQf5jJ8zrNz39mFAX2OeLwB8qqsbcvhRaVxmDzESJiMjhfCJUIIrt3ZCO/rwKNSOze9
+	ZoRqBCiRtEQg14RGEv4PmNg3mKoqWbFaiLozkMjwZnhvOGeUvvNX/sdoGedy/mXvXOe37qz6NEu
+	temhpQ77usx+c1ejvTN7Cxlx0NQ4kmD52lRQ9SpEvekRcZHHzQCh57rJ2fP4cXdGHZLwrP9m3HO
+	4D0L/LOsAK1ED8hRl5zacfBcYszQQS4MXhHgqnGM=
+X-Received: by 2002:a17:906:1304:b0:c4d:212a:192a with SMTP id
+ a640c23a62f3a-c513acaff9fmr582187166b.48.1795377536066; Sun, 22 Nov 2026
+ 11:58:56 -0800 (PST)
 X-Mailing-List: xdp-newbies@vger.kernel.org
 List-Id: <xdp-newbies.vger.kernel.org>
 List-Post: <mailto:xdp-newbies@vger.kernel.org>
@@ -51,137 +100,100 @@ List-Unsubscribe: <mailto:xdp-newbies+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:xdp-newbies+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: FOSDEM 2027 eBPF Devroom Call for Participation
-From: Quentin Monnet <qmo@kernel.org>
-To: bpf <bpf@vger.kernel.org>,
- "xdp-newbies@vger.kernel.org" <xdp-newbies@vger.kernel.org>
-References: <77d9c4a3-1c12-4693-b706-da6194d87fde@kernel.org>
-Content-Language: en-GB
-In-Reply-To: <77d9c4a3-1c12-4693-b706-da6194d87fde@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Reply-To: allfoxwy@gmail.com
+From: allfox wy <allfoxwy@gmail.com>
+Date: Mon, 23 Nov 2026 03:58:44 +0800
+X-Gm-Features: Aa3M54p2i7EJQEY11tNSpWDS-BxSVzVibar8e2pqDRYV-mKS0bKBu8Gkh948ZP0
+Message-ID: <CAPH4NY3Pj7Sh1uQVyb=k9j1SJYgRk6Fn0zx1hZm8QekVG0MNqQ@mail.gmail.com>
+Subject: Is there any better reading/solution to the eBPF verifier?
+To: xdp-newbies@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi all,
+Greetings. I'm a newbie learning eBPF. I started my trip from XDP.
 
-The call for participation for the BPF devroom at FOSDEM'27 is open
-(details below, or at https://ebpf.io/fosdem-2027.html).
-It closes on *November 23rd*, in just one week.
+I spent 2 days trying to print the last byte of an IP packet. However
+it seems to be an difficult problem:
+- The last byte of IP packet might not be the (xdp_md*)->data_end,
+because Ethernet frame might have padding.
+- I don't know if (xdp_md*)->data_end would include Ethernet FCS
+checksum or not.
 
-If you have work or experiments to share on eBPF, please consider
-submitting. If you know people who might be interested in attending or
-presenting at the devroom, please pass the word.
+So I tried to find out the offset from IP header itself. That would
+resulting in a variable calculated from (struct iphdr*)->tot_len
 
-Thanks,
-Quentin
+Then the verifier reject the program saying it can not be sure my
+memory access to the last IP byte would land inside valid area.
+
+I tried:
+int xdp_print_last_ip_byte(struct xdp_md *ctx)
+{
+    void *data_end = (void *)(long)ctx->data_end;
+    void *data = (void *)(long)ctx->data;
+
+    struct ethhdr *eth = data;
+    if ((void *)(eth + 1) > data_end)
+        return XDP_PASS;
+
+    if (eth->h_proto != bpf_htons(ETH_P_IP))
+        return XDP_PASS;
+
+    struct iphdr *iph = (void *)(eth + 1);
+    if ((void *)(iph + 1) > data_end)
+        return XDP_PASS;
+
+    __u32 tot_len = bpf_ntohs(iph->tot_len);
+    if (tot_len < sizeof(*iph) || tot_len > 1500)
+        return XDP_PASS;
+
+    __u8 *last_byte = (__u8 *)iph + tot_len - 1;
+    if ((void *)last_byte >= data_end)
+        return XDP_PASS;
+
+    bpf_printk("last IP byte: 0x%02x (%u)\n", *last_byte, *last_byte);
+
+    return XDP_PASS;
+}
+
+Verification failed: Memory Safety: Access outside bounds
+
+Reason:
+  The verifier cannot prove offset + access_size <= object_size. Here,
+the minimal bound for a
+  memory access is 13 and is outside of the object of size 0. R1 is
+pkt; offset is variable: known
+  bits 0x0, unknown mask 0xffffffffffffffff; signed range [13, 65548],
+unsigned range [13, 65548];
+  access_size is 1; object_size is 0.
+
+At:
+  xdp_print_last_ip_byte @ my-code.c:34:5
+  Source context:
+      32 | ...
+      33 | ...
+  >>> 34 |     bpf_printk("last IP byte: 0x%02x (%u)\n", *last_byte,
+*last_byte);
+         |     ^-- error: access may be outside object bounds
+      35 | ...
+      36 | ...
 
 
+At last, I went to AI.
+Surprisingly, AI fixed the verifier problem by:
+    ...
+    __u32 tot_len = bpf_ntohs(iph->tot_len);
+    tot_len &= 0x0fff;
+    if (tot_len < sizeof(*iph) || tot_len > 1500)
+        return XDP_PASS;
+    ...
 
-2026-10-23 21:42 UTC+0100 ~ Quentin Monnet <qmo@kernel.org>
-> We are delighted to announce the Call for Participation for the third
-> eBPF Devroom at FOSDEM!
-> 
-> Mark the Dates
-> --------------
-> 
-> * November 23rd, 2026: Submission deadline
-> * December 7th, 2026: Announcement of accepted talks and schedule
-> * January 30th, 2027 (Saturday): eBPF Devroom at FOSDEM
-> 
-> eBPF at FOSDEM
-> --------------
-> 
-> FOSDEM is a free, community-organized event focusing on open source, and
-> aiming at gathering open source software developers and communities to
-> meet, learn, and share. It takes place annually in Brussels, Belgium.
-> After hosting a number of eBPF-related talks in various devrooms over
-> the years, FOSDEM 2027 welcomes a devroom dedicated to eBPF for the
-> third time! This devroom aims at gathering talks about various aspects
-> of eBPF, ideally on multiple platforms.
-> 
-> Topics of Interest
-> ------------------
-> 
-> FOSDEM is an event centered on free and open-source software
-> development, and brings the opportunity to reach a large audience of
-> knowledgeable, highly technical open-source software activists. If you
-> have something to present about eBPF, we would love for you to consider
-> submitting a proposal to the Devroom.
-> 
-> The projects or technologies discussed in the talks MUST be open-source.
-> 
-> Topics of interest for the Devroom include (but are not limited to):
-> 
-> * eBPF development: recent or proposed features (on Linux, on other
->   platforms, or even cross-platform), such as:
->     * eBPF arenas, stack improvement, coroutines, improved BTF, etc.
->     * eBPF program signing and supply chain security
->     * Profiling eBPF with eBPF
->     * eBPF-based process schedulers
->     * eBPF in storage devices
->     * eBPF verifier improvements or alternative implementations
->     * eBPF for profiling AI workloads
-> * Deep-dives on existing eBPF features
-> * Working with eBPF: best practices, common mistakes, debugging, etc.
-> * eBPF toolchain, for compiling, managing, debugging, packaging, and
->   deploying eBPF programs and related objects
-> * eBPF libraries, in C/C++, Go, Rust, or other languages
-> * eBPF in the real world, production use cases and their impact
-> * eBPF community efforts (documentation, standardization, cross-platform
->   initiatives)
-> 
-> The list is not exhaustive, don’t hesitate to submit your proposal!
-> 
-> Format
-> ------
-> 
-> FOSDEM 2027 will be an in-person event in Brussels, Belgium.
-> We do not accept remote presentations.
-> (Participants must be able to fund their trip, visa, and accommodation,
-> as we do not provide any scholarship or other funding assistance.)
-> 
-> We’re looking for 20- to 30-minute presentations. The duration should
-> include time for questions: allow at least 5 to 10 minutes to answer
-> questions from the public.
-> 
-> Note that due to time constraints, we may end up offering a slot
-> duration different than the one requested when submitting. If you have
-> specific duration requirements, we encourage you to mention them in your
-> proposal.
-> 
-> You can look at the schedule from previous editions for inspiration, at:
-> * https://archive.fosdem.org/2026/schedule/track/ebpf/
-> * https://archive.fosdem.org/2025/schedule/track/ebpf/
-> 
-> How to Submit
-> -------------
-> 
-> Please submit your proposals on Pretalx, FOSDEM’s submissions tool, at
-> https://pretalx.fosdem.org/fosdem-2027/cfp
-> 
-> Make sure to select “eBPF” as the track.
-> 
-> Code of Conduct
-> ---------------
-> 
-> All participants at FOSDEM are expected to abide by the FOSDEM’s Code of
-> Conduct. If your proposal is accepted, you will be required to confirm
-> that you accept this Code of Conduct. You can find this code at
-> https://fosdem.org/2027/practical/conduct/
-> 
-> Devroom Organisers
-> ------------------
-> 
-> * Bill Mulligan
-> * Daniel Borkmann
-> * Dimitar Kanaliev
-> * Quentin Monnet
-> * Yusheng Zheng
-> 
-> If you have questions about any aspects of this Call for Participation,
-> please email us at ebpf-devroom-manager@fosdem.org, and we will do our
-> best to assist you.
-> 
-> We keep an up-to-date version of this Call for Participation at
-> https://ebpf.io/fosdem-2027.html
+AI explains that the verifier would loss its bit mask precision during
+bpf_ntohs(), so it would verify over a wrong range.
 
+While this seems working, I feel this magic line of bit masking is so
+frustrating.
+
+Is there any better / cleaner way to print the last byte of an IP
+packet? Could anyone share some link / reading  about how to work with
+eBPF verifier or some common programming pattern to deal with it ?
+
+Thank you for patience.
